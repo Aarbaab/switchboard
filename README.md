@@ -1,6 +1,6 @@
 # Switchboard · an AI voice agent you can talk to
 
-![tests](https://img.shields.io/badge/tests-181%20passing-16a34a) ![python](https://img.shields.io/badge/python-3.11%2B-5b5bf0) ![license](https://img.shields.io/badge/data-100%25%20fictional-8b5cf6)
+![tests](https://img.shields.io/badge/tests-181%20passing-16a34a) ![python](https://img.shields.io/badge/python-3.11%2B-5b5bf0) ![license](https://img.shields.io/badge/license-MIT-8b5cf6)
 
 **Switchboard is a working AI phone line.** You call it from your browser, speak naturally, interrupt it, change your
 mind, switch to French or try to break it, and a live panel shows what the system sees: the caller's need, the answers
@@ -175,6 +175,10 @@ scripts/                scenario runner, console, setup check, daily summary, hi
 tests/                  offline tests
 docs/                   governance log, screenshots
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Danial Shaikh. You're free to use, change and share this code; please keep the copyright notice.
 
 ---
 
