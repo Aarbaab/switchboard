@@ -65,6 +65,19 @@
   function layout() {
     const c = S.catalog;
     $("#talk").innerHTML = `
+      <section class="card role">
+        <span class="fi">${icon("user", 22)}</span>
+        <div class="role-body">
+          <h2>You're the caller. Pretend you need help with something at home.</h2>
+          <p>This demo line is set up like a marketplace that connects people with local providers: roofers, plumbers, insurers,
+            solar installers, realtors and car dealers. Tell the agent what you need, answer a few quick questions, and it finds the
+            best-matched provider and offers to connect you. All providers are fictional: no real business is called and nothing is billed.</p>
+          <ol class="role-steps">
+            <li><b>1</b> Press Start call</li><li><b>2</b> Say what you need</li><li><b>3</b> Answer a few questions</li>
+            <li><b>4</b> Get matched with a provider</li><li>${icon("sparkles", 13)} Tip: use the made-up postal code <b>V8W 2Y2</b> (Victoria, BC)</li>
+          </ol>
+        </div>
+      </section>
       <div class="talk">
         <section class="card console">
           <div class="console-top">
@@ -77,7 +90,7 @@
           <div class="stage">
             <div class="orb" id="orb" data-state=""><span class="ring r1"></span><span class="ring r2"></span><span class="core">${icon("phone", 30)}</span></div>
             <div class="stage-info">
-              <div class="stage-brand">Calling <b>${esc(c.brand)}</b> · a fictional line that connects people with local providers</div>
+              <div class="stage-brand">Calling the <b>${esc(c.brand)}</b> demo line · home services, insurance, solar, real estate and cars</div>
               <div class="status"><span id="st-dot" class="sdot"></span><span id="st-text">Ready</span><span id="st-timer"></span></div>
               <div class="callbar">
                 <button id="call-btn" class="callbtn">${CALL_BTN.idle()}</button>
@@ -343,10 +356,10 @@
     if (meta) refreshUsage();
     const step = (n) => `<span class="step"><span>${n}</span></span>`;
     $("#see").innerHTML = `
-      <div class="see-block" id="sb-need"><div class="see-label">${step(1)} Caller needs</div><div id="see-need" class="muted small">Waiting for the caller…</div></div>
+      <div class="see-block" id="sb-need"><div class="see-label">${step(1)} What the caller needs</div><div id="see-need" class="muted small">Waiting for the caller…</div></div>
       <div class="see-block" id="sb-answers"><div class="see-label" title="The AI only collects the answers. Whether the caller qualifies, and which buyer gets the call, is decided by fixed rules in the code, so it's the same every time and can be audited.">${step(2)} Answers checked by code</div><div id="see-answers" class="muted small">Appear once the agent submits them.</div></div>
       <div class="see-block" id="sb-decision"><div class="see-label">${step(3)} Decision</div><div id="see-decision" class="muted small">Not yet.</div></div>
-      <div class="see-block" id="see-auction-wrap" hidden><div class="see-label">${step(4)} Routing auction</div><div id="see-auction"></div></div>
+      <div class="see-block" id="see-auction-wrap" hidden><div class="see-label">${step(4)} Which business gets the call</div><div id="see-auction"></div></div>
       <div class="see-block"><div class="see-label">Guardrails and events</div><ul id="see-feed" class="feed"><li class="muted small">Nothing yet.</li></ul></div>
       <div class="see-row three">
         <div class="see-block"><div class="see-label">Language</div><div id="see-lang" class="muted small">–</div></div>
@@ -443,7 +456,7 @@
     if (call.auction && call.auction.candidates) {
       $("#see-auction-wrap").hidden = false;
       markDone("see-auction-wrap", !!call.auction.winner);
-      $("#see-auction").innerHTML = `<table class="mini"><thead><tr><th>Buyer</th><th class="num">Bid</th><th>Result</th></tr></thead><tbody>
+      $("#see-auction").innerHTML = `<table class="mini"><thead><tr><th>Business</th><th class="num">Bid</th><th>Result</th></tr></thead><tbody>
         ${call.auction.candidates.map((c) => `<tr><td>${esc(c.buyer_name)}</td><td class="num">${money(c.bid)}</td>
           <td>${c.buyer_id === call.auction.winner ? `<span class="pill good">Won</span>` : c.eligible ? `<span class="pill">Outbid</span>` : `<span class="muted small">${esc(c.reason)}</span>`}</td></tr>`).join("")}
         </tbody></table>`;

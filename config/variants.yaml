@@ -4,8 +4,8 @@
 #
 # Change these only through a logged change (see docs/GOVERNANCE.md):
 # bump prompt_version, note the reason, and never edit an arm mid-experiment.
-version: 4
-brand: Kestrel Connect
+version: 5
+brand: Switchboard
 
 experiment:
   id: opening-style-2026-10
@@ -21,18 +21,18 @@ experiment:
 arms:
   A:
     name: Open question
-    prompt_version: A.4
+    prompt_version: A.5
     greeting: >
-      Hi, thanks for calling Kestrel Connect. I'm an AI assistant, and this call
+      Hi, thanks for calling Switchboard. I'm an AI assistant, and this call
       is recorded. How can I help you today?
     style: >
       Let the caller describe what they need in their own words. If it's vague,
       ask one short follow-up question rather than reading out a list.
   B:
     name: Guided menu
-    prompt_version: B.4
+    prompt_version: B.5
     greeting: >
-      Hi, thanks for calling Kestrel Connect. I'm an AI assistant, and this call
+      Hi, thanks for calling Switchboard. I'm an AI assistant, and this call
       is recorded. I can help with insurance, home services, solar, home
       warranties, real estate, or buying a car. Which one can I help with?
     style: >

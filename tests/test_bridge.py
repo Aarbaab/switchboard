@@ -140,7 +140,7 @@ class Harness:
 
     async def greet(self):
         await until(lambda: self.rt.of_type("response.create"))
-        self.rt.respond("Thanks for calling Kestrel Connect. I'm an AI assistant. What can I help you find today?")
+        self.rt.respond("Thanks for calling Switchboard. I'm an AI assistant. What can I help you find today?")
         await until(lambda: self.tw.events("mark"))
         self.echo_marks()
         await until(lambda: self.bridge.exposed)
@@ -417,7 +417,7 @@ def test_interrupting_the_greeting_asks_for_the_disclosure_in_the_next_reply(cat
         notes = [e["item"]["content"][0]["text"] for e in h.rt.of_type("conversation.item.create")]
         assert any("AI assistant" in n and "recorded" in n for n in notes)
         h.rt.emit({"type": "response.output_audio_transcript.done", "item_id": "g1",
-                   "transcript": "Hi, thanks for calling Kestrel Connect. I'm an AI assistant"})
+                   "transcript": "Hi, thanks for calling Switchboard. I'm an AI assistant"})
         h.rt.emit({"type": "response.done", "response": {"status": "cancelled", "output": []}})
         h.rt.respond("Sure, I can help with your roof. Where are you located?")   # forgot to say it
         await until(lambda: "disclosure_missing" in (h.call()["flags"] or []))

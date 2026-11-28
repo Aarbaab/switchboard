@@ -1,19 +1,38 @@
-# Switchboard · an AI voice agent you can talk to
+# Switchboard · an AI phone agent that answers, qualifies and routes calls
 
 ![tests](https://img.shields.io/badge/tests-181%20passing-16a34a) ![python](https://img.shields.io/badge/python-3.11%2B-5b5bf0) ![license](https://img.shields.io/badge/license-MIT-8b5cf6)
 
-**Switchboard is a working AI phone line.** You call it from your browser, speak naturally, interrupt it, change your
-mind, switch to French or try to break it, and a live panel shows what the system sees: the caller's need, the answers
-collected, the routing decision and the guardrails firing. Around the call sit the pages an operator of an AI call line
-would actually use: analytics, an A/B test read properly, a full call log and the safety controls.
+**Switchboard is an AI call agent a company can put on its phone line.** It answers inbound calls in seconds, finds out
+what the caller needs, checks they qualify against the company's rules, and connects them to the best-matched provider,
+with analytics, A/B testing and safety controls built in.
 
 > Designed and built by **Danial Shaikh**.
 
 ![Overview](docs/screenshots/home.png)
 
-The agent answers for **Kestrel Connect**, a fictional consumer line that connects callers with local providers in
-insurance, home services, solar, home warranty, real estate and automotive. Every brand, buyer and number is made up,
-transfers are simulated, and the five-week history is generated with known effects built in.
+### Who it's for
+
+- **Lead-generation and pay-per-call companies** that sell qualified calls to buyers: bid-based routing, billable-call
+  tracking, profit and loss per ad source.
+- **Service networks and franchises** that need each caller sent to the nearest branch or contractor that's open and has
+  capacity.
+- **Insurance, real-estate and auto brokers** that want callers pre-qualified around the clock, in several languages,
+  before a licensed agent picks up.
+
+### What a company gets
+
+24/7 answering that callers can interrupt like a real conversation · services, questions, rules and providers set in
+config, not code · routing decided by code with every decision logged · an analytics dashboard with alerts · built-in A/B
+testing of the greeting · safety and compliance (AI disclosure, card numbers redacted, emergency handling, kill switch,
+change log) · phone-ready via Twilio.
+
+### The demo
+
+The live demo is set up as a home-services and insurance marketplace (insurance, home services, solar, home warranty,
+real estate, cars) with fictional providers across Canada and the US. You play the caller. Transfers are simulated, and
+the five-week sample history is generated with known effects built in, so you can check that the analytics find them.
+A real deployment swaps in its own name (`config/variants.yaml`), services and providers (`config/verticals.yaml`,
+`config/buyers.yaml`).
 
 | Live demo | Analytics |
 |---|---|

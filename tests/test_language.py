@@ -75,10 +75,10 @@ def test_city_without_postal_code_routes_to_a_buyer(catalog, store):
 
 
 @pytest.mark.parametrize("line,ok", [
-    ("Hi, I'm Kestrel Connect's AI assistant.", True),
-    ("Bonjour, je suis l'assistant IA de Kestrel Connect.", True),
+    ("Hi, I'm Switchboard's AI assistant.", True),
+    ("Bonjour, je suis l'assistant IA de Switchboard.", True),
     ("Hola, soy un asistente virtual.", True),
-    ("Hi, this is Kestrel Connect, how can I help?", False),
+    ("Hi, this is Switchboard, how can I help?", False),
     ("We said it again.", False),
 ])
 def test_ai_disclosure_in_three_languages(line, ok):

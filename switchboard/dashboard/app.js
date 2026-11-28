@@ -43,7 +43,7 @@
       return;
     }
     el.innerHTML = `<div class="table-wrap"><table>
-      <thead><tr><th>Started</th><th>Caller</th><th>Arm</th><th>Need</th><th>Outcome</th><th>Buyer</th>
+      <thead><tr><th>Started</th><th>Caller</th><th>Greeting</th><th>Need</th><th>Outcome</th><th>Business</th>
       <th class="num">Bid</th><th class="num">Length</th><th>Flags</th></tr></thead>
       <tbody>${rows.map((c) => `
         <tr class="click" data-sid="${esc(c.call_sid)}">
@@ -143,8 +143,8 @@
       </dl>
       ${Object.keys(q).length ? `<h3>Answers collected (validated by code, not the AI)</h3>
         <dl class="kv">${Object.entries(q).map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${esc(typeof v === "boolean" ? (v ? "yes" : "no") : v)}</dd>`).join("")}</dl>` : ""}
-      ${auction ? `<h3>Routing auction: every buyer considered, and why</h3>
-        <div class="table-wrap"><table><thead><tr><th>Buyer</th><th class="num">Bid</th><th>Result</th></tr></thead><tbody>
+      ${auction ? `<h3>Which business got the call: every local business considered, and why</h3>
+        <div class="table-wrap"><table><thead><tr><th>Business</th><th class="num">Bid</th><th>Result</th></tr></thead><tbody>
         ${auction.candidates.map((c) => `<tr><td>${esc(c.buyer_name)}</td><td class="num">${money(c.bid)}</td>
           <td>${c.buyer_id === auction.winner ? `<span class="pill good">Won: highest eligible bid</span>` :
             c.eligible ? `<span class="pill">Eligible, outbid</span>` : `<span class="muted">${esc(c.reason)}</span>`}</td></tr>`).join("")}
@@ -413,8 +413,8 @@
           <p class="small muted" style="margin-top:12px">Every call record carries its arm, prompt version and config fingerprint, so any result traces back to the exact configuration that produced it.</p>
         </div>
       </div>
-      <div class="card"><details class="howto" style="margin:0"><summary>Buyer roster (${g.buyers.length} fictional buyers)</summary>
-        <div class="table-wrap"><table><thead><tr><th>Buyer</th><th>Vertical</th><th>Coverage</th><th class="num">Bid</th><th class="num">Daily cap</th><th class="num">Billable after</th><th>Hours</th></tr></thead><tbody>
+      <div class="card"><details class="howto" style="margin:0"><summary>Local businesses on the line (${g.buyers.length}, all fictional)</summary>
+        <div class="table-wrap"><table><thead><tr><th>Business</th><th>Category</th><th>Areas served</th><th class="num">Bid</th><th class="num">Daily cap</th><th class="num">Billable after</th><th>Hours</th></tr></thead><tbody>
         ${g.buyers.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.vertical.replace(/_/g, " "))}</td><td class="small">${esc(b.zones.join(", "))}</td>
           <td class="num">${money(b.bid)}</td><td class="num">${b.daily_cap}</td><td class="num">${b.billable_seconds}s</td><td class="small">${esc(b.hours === "always" ? "24/7" : b.hours)}</td></tr>`).join("")}
         </tbody></table></div></details></div>`;
@@ -454,15 +454,15 @@
   const PAGES = {
     home: { render: () => SB.pages.home.render(), head: false },
     talk: { render: () => SB.pages.talk.render(), title: "Live demo",
-      desc: "Call the AI agent from your browser. You're the caller; it answers for a fictional line that connects people with local providers." },
+      desc: "Be the caller: tell the AI what you need, and watch it ask the right questions and pick the best local business for you, step by step." },
     monitor: { render: () => SB.pages.monitor.render(state.source), source: true, title: "Analytics",
-      desc: "The health of the line in a handful of plain questions: conversion, traffic, caller experience, gaps and safety." },
+      desc: "The business side: how many callers get connected to a paying local business, which ads make or lose money, how callers feel, and what's missing." },
     experiment: { render: () => renderExperiment(), source: true, title: "A/B test",
-      desc: "Two opening greetings, tested fairly: a decision, confidence intervals, guardrails, and the analysis trap that flips the answer." },
+      desc: "Which opening greeting connects more callers to a business? Two greetings tested on random halves of callers, read fairly, including the trap that flips the answer." },
     overview: { render: () => renderOverview(), source: true, title: "Call log",
-      desc: "Every call, with its redacted transcript, the answers collected, the full routing auction and a timeline of tool calls and guardrails." },
+      desc: "Every call: what the caller needed, the answers collected, which local businesses bid for it and why one won, and the full (redacted) transcript." },
     governance: { render: () => renderGovernance(), title: "Safety & config",
-      desc: "Guardrails enforced in code, the change log on the chart it could have moved, and the test suite every change must pass." },
+      desc: "What keeps an AI that talks to the public honest and safe: rules enforced in code, a log of every change, and the tests each change must pass." },
   };
   const ALIASES = { calls: "overview", safety: "governance", analytics: "monitor", "": "home" };
   const HINTS = {

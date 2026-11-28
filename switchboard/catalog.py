@@ -122,7 +122,7 @@ def load_catalog(config_dir: Path = CONFIG_DIR) -> Catalog:
         buyers=tuple(buyers),
         arms=arms,
         experiment=raw["variants"]["experiment"],
-        brand=raw["variants"].get("brand", "Kestrel Connect"),
+        brand=raw["variants"].get("brand", "Switchboard"),
         versions={name: int(raw[name].get("version", 0)) for name in raw},
         fingerprint=digest.hexdigest()[:10],
     )

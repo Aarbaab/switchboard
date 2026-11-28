@@ -144,7 +144,7 @@ def test_setup_message(catalog):
         assert setup["model"] == "models/gemini-3.8-live"
         assert setup["generationConfig"]["responseModalities"] == ["AUDIO"]
         assert setup["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Kore"
-        assert "Kestrel Connect" in setup["systemInstruction"]["parts"][0]["text"]
+        assert "Switchboard" in setup["systemInstruction"]["parts"][0]["text"]
         assert setup["inputAudioTranscription"] == {} and setup["outputAudioTranscription"] == {}
         decls = {d["name"]: d for d in setup["tools"][0]["functionDeclarations"]}
         assert set(decls) == {"submit_qualification", "transfer_call", "end_call", "flag_unclear",
@@ -345,7 +345,7 @@ def test_full_gemini_call_qualify_and_transfer(catalog, store):
     async def brain(msg):
         ws = call.ws
         if "clientContent" in msg and "Say exactly" in msg["clientContent"]["turns"][0]["parts"][0]["text"]:
-            ws.say("Thanks for calling Kestrel Connect. I'm an AI assistant. What can I help you find today?")
+            ws.say("Thanks for calling Switchboard. I'm an AI assistant. What can I help you find today?")
             ws.done()
         if "toolResponse" in msg:
             r = msg["toolResponse"]["functionResponses"][0]

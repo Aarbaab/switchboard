@@ -30,7 +30,7 @@ class AutoRealtime:
         if ev["type"] == "response.create":
             self.n += 1
             text = (ev.get("response") or {}).get("instructions", "Okay.")
-            text = "Thanks for calling Kestrel Connect. I'm an AI assistant." if self.n == 1 else "Connecting you now."
+            text = "Thanks for calling Switchboard. I'm an AI assistant." if self.n == 1 else "Connecting you now."
             q = self._queue()
             q.put_nowait({"type": "response.created"})
             q.put_nowait({"type": "response.output_audio_transcript.delta", "item_id": f"i{self.n}", "delta": text[:10]})

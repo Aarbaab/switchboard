@@ -307,6 +307,7 @@ def create_app(settings: Settings | None = None, store: Store | None = None, cat
             "public_demo": settings.public_demo,
             "admin_enabled": bool(settings.admin_password) or not settings.public_demo,
             "retention_hours": settings.live_call_retention_hours,
+            "buyer_count": len(catalog.buyers),
             "brand": catalog.brand,
             "fingerprint": catalog.fingerprint,
             "voice_ready": settings.active_voice_provider is not None,

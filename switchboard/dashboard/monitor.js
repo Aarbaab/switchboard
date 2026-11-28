@@ -56,9 +56,13 @@
         <p class="small muted">An alert fires when the slowest 1 in 20 callers waits more than ${d.thresholds.latency_ms / 1000}s for a reply, or when hang-ups after the greeting jump well past the 7-day average.</p></div>`
         : `<div class="alerts ok"><span class="pill good">No alerts in this period</span></div>`}
 
+      <div class="notice info" style="margin-top:0">${icon("chart", 16)}<span><b>The view of the company running the line.</b> In this demo setup (a pay-per-call
+        model) it runs ads so people call, and providers pay a fee for every qualified caller they're connected to. These charts show
+        whether that's working, and where it isn't.</span></div>
+
       <div class="tiles mtiles">
         ${tile("Calls, last 7 days", h.calls.toLocaleString(), delta(h.calls, p.calls, { good: "none", kind: "pct" }))}
-        ${tile("Qualified transfer rate", pct(h.transfer_rate), delta(h.transfer_rate, p.transfer_rate))}
+        ${tile("Callers connected to a business", pct(h.transfer_rate), delta(h.transfer_rate, p.transfer_rate))}
         ${tile("Hung up after greeting", pct(h.abandon_rate), delta(h.abandon_rate, p.abandon_rate, { good: "down" }))}
         ${tile("Slowest replies (p95)", secsFmt(h.latency_p95), delta(h.latency_p95, p.latency_p95, { good: "down", kind: "ms" }))}
         ${tile("Sent to a person", pct(h.human_rate), delta(h.human_rate, p.human_rate, { good: "down" }))}
@@ -66,17 +70,17 @@
         ${tile("Margin after ad spend", money(h.revenue - h.spend), delta(h.revenue - h.spend, p.revenue != null ? p.revenue - p.spend : null, { kind: "pct" }))}
       </div>
 
-      ${section(1, "Is the line converting?")}
+      ${section(1, "Are callers getting connected to businesses?")}
       <div class="mgrid">
         ${card("m-funnel", "Where do callers drop out?",
           `${pct(funnelEnd.count / funnelStart.count)} of answered calls end ${esc(funnelEnd.label.toLowerCase())}. The biggest drop is <b>${esc(worstStep.from.label)} → ${esc(worstStep.s.label)}</b> (${pct(1 - worstStep.rate, 0)} lost).`, true)}
-        ${card("m-rate", "Qualified transfers per day", `${pct(h.transfer_rate)} of callers who heard the greeting were transferred to a buyer in the last 7 days.`)}
+        ${card("m-rate", "Callers connected to a business, per day", `${pct(h.transfer_rate)} of callers who heard the greeting were connected to a paying business in the last 7 days.`)}
         ${card("m-outcomes", "How did calls end?", "Every call gets exactly one outcome, so nothing disappears from the totals.")}
       </div>
 
-      ${section(2, "Where do the calls come from?")}
+      ${section(2, "Which ads bring in calls that pay?")}
       <div class="mgrid">
-        ${card("m-sources", "Which traffic sources make money?",
+        ${card("m-sources", "Which ads and partner sites make money?",
           worstSrc && worstSrc.margin < 0
             ? `<b>${esc(worstSrc.name)}</b> lost ${money(-worstSrc.margin)}: ${pct(worstSrc.quick_hangup_rate, 0)} of its calls hang up within ${ad.quick_seconds} seconds, and only ${pct(worstSrc.transfer_rate, 0)} become transfers.`
             : `Every source made money in this period. Best: <b>${esc(bestSrc.name)}</b> (${money(bestSrc.margin)}).`, true)}
@@ -93,14 +97,14 @@
           langs.length ? `${pct(nonEn, 0)} of callers don't speak English to the agent. It answers in French and Spanish and hands other languages to a person.` : "")}
       </div>
 
-      ${section(4, "What are we missing?")}
+      ${section(4, "What is the line missing?")}
       <div class="mgrid">
         ${card("m-unmet", "What do callers ask for that the line doesn't offer?",
           unmet.calls ? `About <b>${unmet.per_month.toLocaleString()}</b> callers a month ask for a service the line doesn't cover. The agent says so kindly and logs what they wanted.` : "No requests for services the line doesn't offer yet.")}
         ${card("m-langconv", "Do callers convert as well in every language?",
           en && fr ? `French callers convert at <b>${pct(fr.transfer_rate, 0)}</b> vs ${pct(en.transfer_rate, 0)} in English: they qualify fine but fewer buyers can take them.` : "")}
-        ${card("m-coverage", "Where are callers lost to coverage gaps?",
-          `${d.coverage.calls.toLocaleString()} qualified callers had no buyer available, about <b>${money(d.coverage.lost_revenue_estimate)}</b> in missed transfers.`, true)}
+        ${card("m-coverage", "Where do callers have no business to talk to?",
+          `${d.coverage.calls.toLocaleString()} qualified callers had no business available in their area or at that hour, about <b>${money(d.coverage.lost_revenue_estimate)}</b> in missed transfers.`, true)}
       </div>
 
       ${section(5, "Is the agent safe and honest?")}
