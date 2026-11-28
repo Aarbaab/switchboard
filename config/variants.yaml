@@ -1,0 +1,40 @@
+# A/B experiment on the opening of the call.
+# Every call is assigned an arm by a hash of its Twilio CallSid, so assignment
+# is random, reproducible, and can't be influenced by the agent.
+#
+# Change these only through a logged change (see docs/GOVERNANCE.md):
+# bump prompt_version, note the reason, and never edit an arm mid-experiment.
+version: 4
+brand: Kestrel Connect
+
+experiment:
+  id: opening-style-2026-10
+  hypothesis: >
+    A guided menu (B) helps callers name what they need faster, so more calls
+    reach a qualified transfer than with an open question (A).
+  primary_metric: qualified_transfer_rate     # transferred to a buyer / all exposed calls
+  guardrail_metrics: [post_greeting_hangup_rate, human_escalation_rate]
+  minimum_detectable_effect: 0.04             # 4 percentage points, absolute
+  split_percent_b: 50
+  status: running
+
+arms:
+  A:
+    name: Open question
+    prompt_version: A.4
+    greeting: >
+      Hi, thanks for calling Kestrel Connect. I'm an AI assistant, and this call
+      is recorded. How can I help you today?
+    style: >
+      Let the caller describe what they need in their own words. If it's vague,
+      ask one short follow-up question rather than reading out a list.
+  B:
+    name: Guided menu
+    prompt_version: B.4
+    greeting: >
+      Hi, thanks for calling Kestrel Connect. I'm an AI assistant, and this call
+      is recorded. I can help with insurance, home services, solar, home
+      warranties, real estate, or buying a car. Which one can I help with?
+    style: >
+      Keep the caller anchored to the menu. If their answer doesn't clearly
+      match a category, briefly restate the two or three closest options.

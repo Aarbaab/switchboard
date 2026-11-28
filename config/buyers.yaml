@@ -1,0 +1,203 @@
+# FICTIONAL buyers (advertisers) that pay for qualified calls.
+# None of these companies are real. Bids are illustrative.
+#
+# zones:   CA-<province> from the postal code's first letter, or US-Z<digit>
+#          from the ZIP code's first digit (see switchboard/regions.py).
+# hours:   "always", or {tz, days, open, close} in the buyer's own time zone.
+# require: answer must equal this value.   exclude: answer must not be in list.
+# min/max: numeric answer bounds.
+# billable_seconds: how long a transferred call must stay connected before
+#          the buyer pays (a standard pay-per-call rule).
+version: 6
+
+buyers:
+  # ---------------- Auto insurance ----------------
+  - id: pacific-shield-auto
+    name: Pacific Shield Insurance
+    vertical: auto_insurance
+    zones: [CA-BC, CA-AB]
+    bid: 34.00
+    daily_cap: 40
+    billable_seconds: 90
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri, sat], open: "08:00", close: "20:00"}
+    filters: {}
+  - id: coastline-auto
+    name: Coastline Auto Insurance Group
+    vertical: auto_insurance
+    zones: [CA-BC, US-Z9]
+    bid: 41.00
+    daily_cap: 25
+    billable_seconds: 120
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri], open: "07:00", close: "19:00"}
+    filters:
+      require: {currently_insured: true, recent_incident: false}
+  - id: lakeshore-auto
+    name: Lakeshore Mutual
+    vertical: auto_insurance
+    zones: [CA-ON, US-Z0, US-Z1, US-Z4]
+    bid: 38.00
+    daily_cap: 30
+    billable_seconds: 90
+    hours: {tz: America/Toronto, days: [mon, tue, wed, thu, fri], open: "09:00", close: "18:00"}
+    filters: {}
+  - id: lonestar-auto
+    name: Lone Star Direct Auto
+    vertical: auto_insurance
+    zones: [US-Z7, US-Z8, US-Z3]
+    bid: 29.00
+    daily_cap: 60
+    billable_seconds: 60
+    hours: always
+    filters: {}
+
+  # ---------------- Home insurance ----------------
+  - id: pacific-shield-home
+    name: Pacific Shield Insurance
+    vertical: home_insurance
+    zones: [CA-BC, CA-AB]
+    bid: 27.00
+    daily_cap: 30
+    billable_seconds: 90
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri, sat], open: "08:00", close: "20:00"}
+    filters:
+      exclude: {home_type: [mobile_home]}
+  - id: keystone-home
+    name: Keystone Home Insurance
+    vertical: home_insurance
+    zones: [US-Z1, US-Z2, US-Z3, US-Z9]
+    bid: 31.00
+    daily_cap: 25
+    billable_seconds: 90
+    hours: always
+    filters: {}
+
+  # ---------------- Home services ----------------
+  - id: summit-ridge-roofing
+    name: Summit Ridge Roofing
+    vertical: home_services
+    zones: [CA-BC]
+    bid: 55.00
+    daily_cap: 10
+    billable_seconds: 60
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri, sat], open: "07:00", close: "19:00"}
+    filters:
+      require: {service: roofing, homeowner: true}
+      exclude: {timeline: [just_researching]}
+  - id: island-comfort-hvac
+    name: Island Comfort Heating & Cooling
+    vertical: home_services
+    zones: [CA-BC]
+    bid: 38.00
+    daily_cap: 15
+    billable_seconds: 60
+    hours: always
+    filters:
+      require: {service: hvac}
+  - id: tidewater-plumbing
+    name: Tidewater Plumbing & Drain
+    vertical: home_services
+    zones: [CA-BC, CA-AB]
+    bid: 32.00
+    daily_cap: 20
+    billable_seconds: 45
+    hours: always
+    filters:
+      require: {service: plumbing}
+  - id: cascade-home-pros
+    name: Cascade Home Pros
+    vertical: home_services
+    zones: [CA-BC, US-Z9]
+    bid: 24.00
+    daily_cap: 50
+    billable_seconds: 60
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri], open: "08:00", close: "18:00"}
+    filters:
+      exclude: {timeline: [just_researching]}
+  - id: heartland-home-services
+    name: Heartland Home Services
+    vertical: home_services
+    zones: [US-Z4, US-Z5, US-Z6, US-Z7]
+    bid: 36.00
+    daily_cap: 40
+    billable_seconds: 60
+    hours: always
+    filters:
+      require: {homeowner: true}
+
+  # ---------------- Solar ----------------
+  - id: brightwater-solar
+    name: Brightwater Solar
+    vertical: solar
+    zones: [CA-BC, CA-AB, US-Z9]
+    bid: 62.00
+    daily_cap: 12
+    billable_seconds: 120
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri, sat], open: "09:00", close: "18:00"}
+    filters:
+      min: {monthly_electric_bill: 100}
+  - id: sunbelt-energy
+    name: Sunbelt Energy Partners
+    vertical: solar
+    zones: [US-Z3, US-Z7, US-Z8, US-Z9]
+    bid: 70.00
+    daily_cap: 20
+    billable_seconds: 120
+    hours: always
+    filters:
+      min: {monthly_electric_bill: 120}
+      exclude: {roof_shade: [some]}
+
+  # ---------------- Home warranty ----------------
+  - id: evergreen-home-protect
+    name: Evergreen Home Protect
+    vertical: home_warranty
+    zones: [CA-BC, CA-AB, CA-ON, US-Z9, US-Z8]
+    bid: 22.00
+    daily_cap: 40
+    billable_seconds: 90
+    hours: always
+    filters:
+      max: {home_age_years: 80}
+
+  # ---------------- Real estate ----------------
+  - id: northline-realty
+    name: Northline Realty Partners
+    vertical: real_estate
+    zones: [CA-BC]
+    bid: 45.00
+    daily_cap: 10
+    billable_seconds: 90
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri, sat, sun], open: "08:00", close: "20:00"}
+    filters:
+      exclude: {timeline: [just_researching]}
+  - id: golden-gate-homes
+    name: Golden Gate Home Advisors
+    vertical: real_estate
+    zones: [US-Z9]
+    bid: 48.00
+    daily_cap: 15
+    billable_seconds: 90
+    hours: {tz: America/Los_Angeles, days: [mon, tue, wed, thu, fri, sat], open: "08:00", close: "19:00"}
+    filters:
+      require: {intent: selling}
+
+  # ---------------- Automotive ----------------
+  - id: harbour-motors
+    name: Harbour Motors
+    vertical: auto_purchase
+    zones: [CA-BC]
+    bid: 26.00
+    daily_cap: 20
+    billable_seconds: 60
+    hours: {tz: America/Vancouver, days: [mon, tue, wed, thu, fri, sat], open: "09:00", close: "19:00"}
+    filters:
+      exclude: {timeline: [just_researching]}
+  - id: prairie-auto-group
+    name: Prairie Auto Group
+    vertical: auto_purchase
+    zones: [CA-AB, US-Z5, US-Z6, US-Z7]
+    bid: 30.00
+    daily_cap: 30
+    billable_seconds: 60
+    hours: always
+    filters: {}

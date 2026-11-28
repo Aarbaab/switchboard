@@ -1,0 +1,12 @@
+.env
+.env.*
+.venv/
+venv/
+.git/
+.claude/
+data/
+reports/
+__pycache__/
+.pytest_cache/
+tests/
+docs/screenshots/

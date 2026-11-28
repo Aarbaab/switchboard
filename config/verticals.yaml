@@ -1,0 +1,131 @@
+# Verticals the line can qualify callers for.
+# Modelled on the categories a performance-marketing marketplace serves
+# (insurance, home services, solar, home warranty, real estate, automotive).
+#
+# Every question has a machine-checkable type, so the AI collects answers
+# but deterministic code validates them. `disqualify` rules are vertical-wide;
+# buyer-specific filters live in buyers.yaml.
+version: 4
+
+verticals:
+  auto_insurance:
+    label: Auto insurance quote
+    group: Insurance
+    caller_phrases: [car insurance, auto insurance, insurance for my truck, cheaper car insurance]
+    questions:
+      - key: currently_insured
+        ask: Do you have auto insurance right now?
+        type: bool
+      - key: vehicle_count
+        ask: How many vehicles would you like covered?
+        type: int
+        min: 1
+        max: 6
+      - key: recent_incident
+        ask: Any accidents or tickets in the last three years?
+        type: bool
+
+  home_insurance:
+    label: Home insurance quote
+    group: Insurance
+    caller_phrases: [home insurance, homeowners insurance, condo insurance]
+    questions:
+      - key: homeowner
+        ask: Do you own the home?
+        type: bool
+      - key: home_type
+        ask: Is it a house, condo, townhouse, or mobile home?
+        type: choice
+        options: [house, condo, townhouse, mobile_home]
+    disqualify:
+      - field: homeowner
+        equals: false
+        reason: The insurers on this line only quote homeowners. Renters insurance isn't offered here.
+
+  home_services:
+    label: Home services (roofing, HVAC, plumbing, windows, electrical)
+    group: Home services
+    caller_phrases: [roof leak, furnace, AC repair, plumber, new windows, electrician]
+    questions:
+      - key: service
+        ask: Which service do you need — roofing, heating and cooling, plumbing, windows, or electrical?
+        type: choice
+        options: [roofing, hvac, plumbing, windows, electrical]
+      - key: homeowner
+        ask: Do you own the home?
+        type: bool
+      - key: timeline
+        ask: How soon do you need it — is it an emergency, within two weeks, within three months, or are you just researching?
+        type: choice
+        options: [emergency, within_2_weeks, within_3_months, just_researching]
+
+  solar:
+    label: Solar installation consult
+    group: Solar
+    caller_phrases: [solar panels, solar quote, go solar]
+    questions:
+      - key: homeowner
+        ask: Do you own the home?
+        type: bool
+      - key: monthly_electric_bill
+        ask: Roughly how much is your monthly electric bill, in dollars?
+        type: int
+        min: 0
+        max: 2000
+      - key: roof_shade
+        ask: How much shade does your roof get — none, some, or heavy shade?
+        type: choice
+        options: [none, some, heavy]
+    disqualify:
+      - field: homeowner
+        equals: false
+        reason: Solar installers need the homeowner to sign off, so they can't take renters.
+      - field: roof_shade
+        equals: heavy
+        reason: Installers on this line don't quote heavily shaded roofs, because panels wouldn't produce enough power.
+
+  home_warranty:
+    label: Home warranty plan
+    group: Home warranty
+    caller_phrases: [home warranty, appliance warranty, warranty for my house]
+    questions:
+      - key: homeowner
+        ask: Do you own the home?
+        type: bool
+      - key: home_age_years
+        ask: About how old is the home, in years?
+        type: int
+        min: 0
+        max: 200
+    disqualify:
+      - field: homeowner
+        equals: false
+        reason: Home warranty plans are sold to homeowners only.
+
+  real_estate:
+    label: Real estate agent match
+    group: Real estate
+    caller_phrases: [sell my house, buy a home, find a realtor, real estate agent]
+    questions:
+      - key: intent
+        ask: Are you looking to buy, sell, or both?
+        type: choice
+        options: [buying, selling, both]
+      - key: timeline
+        ask: When are you hoping to move — within three months, three to twelve months, or just researching?
+        type: choice
+        options: [within_3_months, 3_to_12_months, just_researching]
+
+  auto_purchase:
+    label: Car purchase (dealer match)
+    group: Automotive
+    caller_phrases: [buy a car, new car, used truck, car dealer]
+    questions:
+      - key: condition
+        ask: Are you after a new or used vehicle, or either?
+        type: choice
+        options: [new, used, either]
+      - key: timeline
+        ask: When are you hoping to buy — this week, within a month, or just researching?
+        type: choice
+        options: [this_week, within_a_month, just_researching]

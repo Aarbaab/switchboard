@@ -1,0 +1,19 @@
+# One-click deploy on Render (https://render.com): New > Blueprint, pick this repository.
+# Then open the service's Environment tab and paste your GEMINI_API_KEY (and an ADMIN_PASSWORD if you want admin controls).
+services:
+  - type: web
+    name: switchboard
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: HASH_SALT
+        generateValue: true
+      - key: DB_PATH
+        value: /tmp/switchboard.db

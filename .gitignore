@@ -1,0 +1,21 @@
+# Secrets: never commit your real keys
+.env
+.env.*
+!.env.example
+
+# Local environment and data
+.venv/
+venv/
+data/
+reports/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
